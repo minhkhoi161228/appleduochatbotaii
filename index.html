@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone Duo — Khai mở trải nghiệm 2 màn hình | Apple Duo Concept</title>
+  <meta name="description" content="Trang ảnh sản phẩm iPhone Duo & Chatbot AI tư vấn (Apple Duo Concept) phục vụ mục đích học tập & demo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            arctic: {
+              bg: '#F4F6FB',
+              border: '#E2E8F0',
+              blue: '#1D4ED8',
+              sky: '#0EA5E9',
+              violet: '#4F46E5',
+              ink: '#0F172A',
+            },
+          },
+          boxShadow: {
+            soft: '0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 4px -1px rgba(15, 23, 42, 0.04)',
+            card: '0 10px 28px -8px rgba(29, 78, 216, 0.16), 0 2px 8px -2px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Thanh cuộn thanh mảnh */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background-color: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Nền Hero gọn sắc nét */
+    .hero-surface {
+      background:
+        radial-gradient(680px 360px at 84% 25%, rgba(14, 165, 233, 0.14), transparent 68%),
+        radial-gradient(520px 300px at 14% 20%, rgba(79, 70, 229, 0.10), transparent 65%),
+        #FFFFFF;
+    }
+    .dark .hero-surface {
+      background:
+        radial-gradient(680px 360px at 84% 25%, rgba(14, 165, 233, 0.18), transparent 68%),
+        radial-gradient(520px 300px at 14% 20%, rgba(79, 70, 229, 0.22), transparent 65%),
+        #0F172A;
+    }
+
+    /* Slider 360° */
+    .slider-360 {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      outline: none;
+    }
+    .dark .slider-360 { background: #334155; }
+    .slider-360::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1D4ED8, #0EA5E9);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+
+    /* Animation tin nhắn, typing, modal, reveal */
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-animate { animation: msgIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot { animation: bounceDot 1.2s infinite ease-in-out both; }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate { animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(29, 78, 216, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+    }
+    .highlight-pulse { animation: pulseRing 0.85s ease-out 2; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-dot { animation: none !important; }
+      .reveal { transition: none !important; opacity: 1 !important; transform: none; }
+    }
+  
+    /* Official product photography: keep presentation separate from controls. */
+    .product-viewer { width:100%; max-width:540px; padding:20px 16px 16px; border:1px solid #e2e8f0; border-radius:28px; background:#fff; box-shadow:0 24px 64px -38px #1e3a8a55; }
+    .product-meta {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:#64748b;}
+    .product-dot {display:inline-block;width:6px;height:6px;background:#0ea5e9;border-radius:50%;margin-right:6px;}
+    .product-photo-stage {position:relative;width:100%;height:300px;display:grid;place-items:center;background:#fff;isolation:isolate;}
+    .product-photo-stage img,.widget-photo {width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;}
+    .product-photo-stage img {position:absolute;inset:0;transition:opacity .2s ease,transform .3s ease;}
+    .product-photo-stage img.is-changing {opacity:0;transform:translateY(5px);}
+    .product-caption {text-align:center;font-size:12px;color:#64748b;min-height:36px;line-height:1.6;margin:0 0 12px;}
+    .product-caption strong {display:block;color:#0f172a;font-size:14px;}
+    .photo-controls {display:flex;justify-content:center;gap:5px;flex-wrap:wrap;background:#f1f5f9;padding:5px;border-radius:18px;}
+    .photo-controls button {padding:9px 12px;border-radius:13px;color:#475569;font-size:11px;font-weight:700;transition:background .2s,color .2s;}
+    .photo-controls button[aria-pressed="true"] {background:#0f172a;color:white;box-shadow:0 2px 5px #0f172a20;}
+    .photo-controls button:focus-visible {outline:2px solid #0284c7;outline-offset:3px;}
+    .photo-credit {display:block;margin-top:12px;text-align:center;color:#64748b;font-size:10px;}
+    #stage360 {user-select:none; -webkit-user-select:none; height:190px;background:#fff;cursor:grab;touch-action:pan-y;}
+    #stage360:active {cursor:grabbing;}
+    #cube360 {width:100%;height:100%;transform:none;}
+    .widget-photo {display:block;pointer-events:none;}
+    .dark .product-viewer {background:#fff;border-color:#334155;}
+    @media(max-width:639px) {.product-photo-stage {height:240px;} .product-viewer {padding:16px 10px 12px;} .photo-controls button {padding:9px 10px;}}
+    @media(prefers-reduced-motion:reduce) {.product-photo-stage img,.photo-controls button {transition:none;} }
+
+  </style>
+</head>
+<body class="bg-[#F4F6FB] dark:bg-[#0B1120] text-[#0F172A] dark:text-slate-100 font-sans antialiased selection:bg-[#0EA5E9] selection:text-white">
+
+  <!-- ==================== HEADER ĐIỀU HƯỚNG ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-[#E2E8F0] dark:border-slate-800">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+          AD
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-[15px] tracking-tight truncate">Apple Duo Concept</span>
+            <svg class="w-4 h-4 text-[#0EA5E9] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6.7 12.7l1.41-1.41 2.48 2.47 5.3-5.3 1.41 1.42-6.71 6.71z"/></svg>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">Ảnh sản phẩm &amp; Trợ lý AI Demo</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2">
+        <a href="#chatSection" class="hidden md:inline-flex px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-[#1D4ED8] dark:hover:text-sky-400 transition-colors">
+          Chatbot AI
+        </a>
+        <button type="button" onclick="openAiSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-[#0F172A] dark:text-slate-100 hover:border-[#1D4ED8] transition-colors">
+          <svg class="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="hidden sm:inline">Cài đặt AI</span>
+        </button>
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-[#0F172A] dark:text-slate-100 hover:border-[#1D4ED8] transition-colors">
+          <span id="themeIcon"></span>
+          <span id="themeLabel" class="hidden sm:inline">Tối</span>
+        </button>
+        <button type="button" onclick="openConsultModal('iPhone Duo')" class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] hover:brightness-110 text-white shadow-sm transition-all active:scale-95">
+          Đăng ký ưu đãi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SHOWCASE iPHONE DUO ==================== -->
+  <section id="top" class="hero-surface border-b border-[#E2E8F0] dark:border-slate-800">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-8 lg:py-11 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+      <!-- Nội dung Hero -->
+      <div class="lg:col-span-6 space-y-4 reveal is-visible">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-xs font-bold text-[#1D4ED8] dark:text-sky-300">
+          <span class="w-2 h-2 rounded-full bg-[#0EA5E9]"></span>
+          Flagship Concept 2026 • Titan Xanh Băng
+        </span>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-black tracking-tight leading-[1.12] text-[#0F172A] dark:text-white">
+          <span class="bg-gradient-to-r from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] bg-clip-text text-transparent">iPhone Duo</span>
+          — Khai mở trải nghiệm 2 màn hình
+        </h1>
+
+        <p class="text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+          Khám phá iPhone Duo qua ảnh sản phẩm chính thức từ Apple. Chọn tư thế đóng, mở nghiêng, mở phẳng hoặc xem mặt sau; kéo để đổi góc ảnh trong khung tư vấn bên dưới.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2.5 max-w-md pt-1">
+          <div class="rounded-2xl bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 p-3 shadow-soft">
+            <p class="text-lg font-extrabold text-[#1D4ED8] dark:text-sky-400">7.6"</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">OLED gập đôi</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 p-3 shadow-soft">
+            <p class="text-lg font-extrabold text-[#0EA5E9] dark:text-cyan-300">6.2"</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Màn phụ ngoài</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700 p-3 shadow-soft">
+            <p class="text-lg font-extrabold text-[#4F46E5] dark:text-indigo-400">0%</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Trả góp 6–12T</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" onclick="scrollToChatAndAsk('Tư vấn chi tiết về iPhone Duo')" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-gradient-to-r from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] hover:brightness-110 active:scale-[0.98] text-white shadow-card transition-all">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span>Chat tư vấn iPhone Duo ngay</span>
+          </button>
+          <button type="button" onclick="openConsultModal('iPhone Duo')" class="inline-flex items-center px-5 py-3 rounded-2xl text-sm font-bold bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-sky-300 border border-[#CBD5E1] dark:border-slate-700 shadow-soft transition-all">
+            Đăng ký ưu đãi
+          </button>
+        </div>
+      </div>
+
+      <!-- Minh họa iPhone Duo sắc nét + chọn màu + công tắc gập/mở -->
+      <div class="lg:col-span-6 flex flex-col items-center">
+        <div id="duoStage" class="product-viewer">
+          <div class="product-meta"><span><i class="product-dot"></i>Khám phá iPhone Duo</span><span>Ảnh sản phẩm Apple</span></div>
+          <div id="duoBook" class="product-photo-stage" data-state="open" data-side="front">
+            <img id="heroProductPhoto" src="assets/duo-open.jpg" alt="iPhone Duo mở phẳng, hiển thị hai ứng dụng cạnh nhau" width="1440" height="760" fetchpriority="high" draggable="false" />
+          </div>
+          <p id="productCaption" class="product-caption" aria-live="polite"><strong>Không gian rộng. Nhiều khả năng hơn.</strong>Mở phẳng để khám phá màn hình bên trong.</p>
+          <div class="photo-controls" role="group" aria-label="Chọn tư thế iPhone Duo">
+            <button type="button" data-photo-view="open" aria-pressed="true" onclick="setDuoState('open')">Mở phẳng</button>
+            <button type="button" data-photo-view="half" aria-pressed="false" onclick="setDuoState('half')">Mở nghiêng</button>
+            <button type="button" data-photo-view="closed" aria-pressed="false" onclick="setDuoState('closed')">Đóng máy</button>
+            <button type="button" data-photo-view="back" aria-pressed="false" onclick="setDuoSide('back')">Mặt sau</button>
+          </div>
+          <a class="photo-credit" href="https://www.apple.com/iphone-duo/" target="_blank" rel="noopener noreferrer">Ảnh: Apple · Xem thiết kế iPhone Duo ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KHU VỰC TƯ VẤN & CHATBOT AI ==================== -->
+  <section id="chatSection" class="max-w-[1380px] mx-auto px-4 sm:px-6 py-7 lg:py-9 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-sky-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0EA5E9]"></span>
+          Tư vấn trực tuyến 24/7
+        </span>
+        <h2 class="text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-white mt-0.5">
+          Khu vực Tư vấn &amp; Chatbot AI
+        </h2>
+      </div>
+      <button type="button" onclick="focusOrdersPanel()" class="inline-flex items-center self-start sm:self-auto gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs font-bold text-[#0F172A] dark:text-slate-100 hover:border-[#1D4ED8] transition-colors shadow-soft">
+        <svg class="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span>Đơn tư vấn</span>
+        <span id="orderCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] text-white">0</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- CỘT TRÁI: WIDGET 360° GỌN GÀNG + MỤC TƯ VẤN -->
+      <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+
+        <!-- WIDGET NHỎ: XEM iPHONE DUO 360° (thu gọn được trên mobile) -->
+        <div class="rounded-2xl bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-800 shadow-soft overflow-hidden">
+          <button type="button" onclick="toggle360Panel()" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 bg-gradient-to-r from-blue-50/90 to-sky-50/60 dark:from-slate-800/90 dark:to-slate-800/60 border-b border-[#E2E8F0] dark:border-slate-700/80 text-left">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] text-white flex items-center justify-center text-[10px] font-black shrink-0">Ảnh</span>
+              <span class="text-xs font-extrabold text-[#0F172A] dark:text-white truncate">iPhone Duo · 4 góc nhìn</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="angleLabel" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 text-[#1D4ED8] dark:text-sky-300">0° Mặt trước</span>
+              <svg id="chevron360" class="w-4 h-4 text-slate-500 transition-transform lg:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </button>
+
+          <div id="widget360Body" class="hidden lg:block p-3.5 space-y-2.5">
+            <!-- Sân khấu kéo xoay 360° (không đặt chữ đè lên máy) -->
+            <div id="stage360" class="stage-360 h-[156px] rounded-xl bg-gradient-to-b from-[#F4F6FB] to-[#E8EEF8] dark:from-slate-900 dark:to-slate-950 border border-[#E2E8F0] dark:border-slate-700/80 flex flex-col items-center justify-center relative overflow-hidden">
+              <div id="cube360"><img id="widgetProductPhoto" class="widget-photo" src="assets/duo-open.jpg" alt="iPhone Duo mở phẳng" width="1440" height="760" draggable="false" /></div>
+            </div>
+
+            <!-- Thanh chú thích đặt NGOÀI khung máy -->
+            <p class="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 text-center">
+              Kéo hoặc vuốt ngang để đổi giữa 4 góc ảnh Apple
+            </p>
+
+            <!-- Slider + nút tự xoay -->
+            <div class="flex items-center gap-2">
+              <input id="angleSlider" type="range" min="0" max="270" step="90" value="0" oninput="if(isAutoRotating) toggleAutoRotate(); set360Angle(Number(this.value))" class="slider-360 flex-1" aria-label="Chọn một trong bốn góc nhìn iPhone Duo" />
+              <button type="button" id="autoRotateBtn" onclick="toggleAutoRotate()" class="shrink-0 px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] text-white shadow-sm hover:brightness-110 transition-all">Tự chuyển</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ mục tư vấn nổi bật iPhone Duo -->
+        <div class="rounded-2xl p-[1.5px] bg-gradient-to-br from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] shadow-card">
+          <div class="rounded-[15px] bg-white dark:bg-[#0F172A] p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/70 text-[#1D4ED8] dark:text-sky-300 border border-blue-200/80 dark:border-blue-800">
+                HOT • Chủ đạo
+              </span>
+              <span class="text-[11px] font-bold text-[#0EA5E9] dark:text-sky-400">49.99tr (dự kiến)</span>
+            </div>
+            <h3 class="font-extrabold text-[15px] text-[#0F172A] dark:text-white">Tư vấn nhanh iPhone Duo</h3>
+            <div class="space-y-1.5">
+              <button type="button" onclick="sendQuickReply('Tư vấn chọn bản iPhone Duo')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50/80 dark:bg-slate-800 hover:bg-blue-100/80 dark:hover:bg-slate-700 text-[#0F172A] dark:text-slate-100 transition-colors flex items-center justify-between">
+                <span>Tư vấn chọn bản iPhone Duo</span>
+                <span class="text-[#1D4ED8] dark:text-sky-400">→</span>
+              </button>
+              <button type="button" onclick="sendQuickReply('So sánh ip duo và 18 prm')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-[#F4F6FB] dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-between">
+                <span>So sánh iPhone Duo &amp; 18 Pro Max</span>
+                <span class="text-slate-400">→</span>
+              </button>
+              <button type="button" onclick="sendQuickReply('Trả góp 0% và thu cũ đổi mới')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-[#F4F6FB] dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-between">
+                <span>Trả góp 0% &amp; Thu cũ đổi mới</span>
+                <span class="text-slate-400">→</span>
+              </button>
+              <button type="button" onclick="sendQuickReply('Chính sách bảo hành')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold bg-[#F4F6FB] dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center justify-between">
+                <span>Chính sách bảo hành</span>
+                <span class="text-slate-400">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sản phẩm khác -->
+        <div class="rounded-2xl bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-800 p-3.5 shadow-soft">
+          <div class="flex items-center justify-between mb-2 px-0.5">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sản phẩm khác</h3>
+            <span class="text-[10px] font-semibold text-[#1D4ED8] dark:text-sky-400">Chạm để hỏi</span>
+          </div>
+          <div id="secondaryProductsList" class="space-y-1.5"></div>
+        </div>
+      </aside>
+
+      <!-- CỘT GIỮA: KHUNG CHATBOT AI CHÍNH -->
+      <div class="lg:col-span-8 xl:col-span-6 flex flex-col h-[660px] rounded-2xl overflow-hidden bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-800 shadow-card">
+        <div class="h-[66px] shrink-0 px-4 border-b border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#0F172A] flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="relative shrink-0">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] flex items-center justify-center text-white shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#0F172A]"></span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-bold text-[15px] text-[#0F172A] dark:text-white truncate">Trợ lý AI - Apple Duo</h3>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span id="aiStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="aiStatusText" class="text-[11.5px] font-semibold text-amber-600 dark:text-amber-400 truncate">AI Kịch bản (Demo)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="openAiSettingsModal()" class="p-2 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-[#1D4ED8] dark:hover:text-sky-400 transition-colors" title="Cài đặt Gemini AI">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <button type="button" onclick="resetConversation()" class="p-2 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-rose-50 dark:hover:bg-slate-800 hover:text-rose-600 transition-colors" title="Làm mới cuộc trò chuyện">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto custom-scroll px-3.5 sm:px-5 py-4 space-y-4 bg-[#F4F6FB] dark:bg-[#0B1120]"></div>
+
+        <div id="typingIndicator" class="hidden px-4 pb-2 bg-[#F4F6FB] dark:bg-[#0B1120]">
+          <div class="flex items-end gap-2.5 max-w-[85%]">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] flex items-center justify-center text-white shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl rounded-bl-md bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 shadow-soft flex items-center gap-2">
+              <span class="text-xs text-slate-400">AI đang soạn</span>
+              <span class="flex items-center gap-1 pt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] typing-dot"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0EA5E9] typing-dot"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5] typing-dot"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shrink-0 bg-white dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-slate-800 px-3.5 pt-2.5 pb-3">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2.5">
+            <button type="button" onclick="sendQuickReply('iPhone Duo')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-[#1D4ED8] dark:text-sky-300 border border-blue-200 dark:border-blue-800 transition-colors">iPhone Duo</button>
+            <button type="button" onclick="sendQuickReply('iPhone 18 Pro Max')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-[#4F46E5] dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors">iPhone 18 Pro Max</button>
+            <button type="button" onclick="sendQuickReply('So sánh ip duo và 18 prm')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F4F6FB] dark:bg-slate-800 hover:bg-blue-50 text-slate-700 dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 transition-colors">So sánh Duo &amp; 18 PRM</button>
+            <button type="button" onclick="sendQuickReply('Tư vấn máy cho sinh viên')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F4F6FB] dark:bg-slate-800 hover:bg-blue-50 text-slate-700 dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 transition-colors">Máy cho sinh viên</button>
+            <button type="button" onclick="sendQuickReply('Bảng giá & trả góp 0%')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F4F6FB] dark:bg-slate-800 hover:bg-blue-50 text-slate-700 dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 transition-colors">Bảng giá &amp; trả góp 0%</button>
+            <button type="button" onclick="sendQuickReply('Ưu đãi hôm nay')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F4F6FB] dark:bg-slate-800 hover:bg-blue-50 text-slate-700 dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 transition-colors">Ưu đãi hôm nay</button>
+            <button type="button" onclick="sendQuickReply('Địa chỉ & giao hàng')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F4F6FB] dark:bg-slate-800 hover:bg-blue-50 text-slate-700 dark:text-slate-200 border border-[#E2E8F0] dark:border-slate-700 transition-colors">Địa chỉ &amp; giao hàng</button>
+          </div>
+
+          <form id="chatForm" onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input id="messageInput" type="text" autocomplete="off" placeholder="Hỏi về iPhone Duo, 18 prm, so sánh máy, hoặc để lại SĐT..." class="w-full h-11 pl-4 pr-10 rounded-full bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-sm text-[#0F172A] dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8] transition-all" />
+              <button type="button" onclick="openConsultModal('iPhone Duo')" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-slate-400 hover:text-[#1D4ED8] transition-colors" title="Để lại thông tin tư vấn">
+                <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </button>
+            </div>
+            <button type="submit" class="h-11 w-11 shrink-0 rounded-full bg-gradient-to-br from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] hover:brightness-110 active:scale-95 text-white flex items-center justify-center shadow-sm transition-all" aria-label="Gửi tin nhắn">
+              <svg class="w-5 h-5 translate-x-[1px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: ĐƠN TƯ VẤN & CAM KẾT -->
+      <aside class="lg:col-span-12 xl:col-span-3 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-4">
+          <section id="ordersSection" class="rounded-2xl bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-800 p-4 shadow-soft">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Đơn tư vấn của bạn</h3>
+              <button type="button" id="clearOrdersBtn" onclick="clearOrders()" class="hidden text-[11px] font-semibold text-rose-500 hover:text-rose-600">Xóa hết</button>
+            </div>
+            <div id="ordersList" class="space-y-2 max-h-[260px] overflow-y-auto custom-scroll pr-0.5"></div>
+          </section>
+
+          <section class="rounded-2xl bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-800 p-4 shadow-soft space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cam kết &amp; Thông tin</h3>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800/70 border border-[#E2E8F0] dark:border-slate-700/60">
+                <svg class="w-4 h-4 text-[#1D4ED8] dark:text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                <div>
+                  <p class="font-bold text-[#0F172A] dark:text-slate-100">Trả góp 0% lãi suất</p>
+                  <p class="text-slate-500 dark:text-slate-400 mt-0.5">Kỳ hạn 6–12 tháng, chỉ cần CCCD</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800/70 border border-[#E2E8F0] dark:border-slate-700/60">
+                <svg class="w-4 h-4 text-[#0EA5E9] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <div>
+                  <p class="font-bold text-[#0F172A] dark:text-slate-100">Bảo hành 12 tháng</p>
+                  <p class="text-slate-500 dark:text-slate-400 mt-0.5">1 đổi 1 trong 30 ngày lỗi NSX</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800/70 border border-[#E2E8F0] dark:border-slate-700/60">
+                <svg class="w-4 h-4 text-[#4F46E5] dark:text-indigo-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <div>
+                  <p class="font-bold text-[#0F172A] dark:text-slate-100">Cơ sở Hà Nội - Demo</p>
+                  <p class="text-slate-500 dark:text-slate-400 mt-0.5">8:30 – 21:30 • Hotline: 0900 123 456</p>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="openConsultModal('iPhone Duo')" class="w-full py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] hover:brightness-110 text-white shadow-sm transition-all">
+              Đăng ký tư vấn iPhone Duo
+            </button>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-[#0F172A] mt-4">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p class="font-bold text-[#0F172A] dark:text-slate-200">Apple Duo Concept</p>
+      <p class="text-center">Website concept phục vụ mục đích học tập &amp; demo (Apple Duo)</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: ĐĂNG KÝ TƯ VẤN NHANH ==================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-md rounded-2xl bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Đăng ký tư vấn nhanh</h3>
+          <p class="text-xs text-sky-100 mt-0.5">Chuyên viên Apple Duo sẽ liên hệ lại trong 5 phút</p>
+        </div>
+        <button type="button" onclick="closeConsultModal()" class="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/15" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="consultForm" onsubmit="handleConsultSubmit(event)" class="p-5 space-y-4">
+        <div>
+          <label for="consultProduct" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Sản phẩm quan tâm</label>
+          <select id="consultProduct" class="w-full h-10 px-3 rounded-xl bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8]"></select>
+        </div>
+        <div>
+          <label for="consultName" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Họ và tên <span class="text-rose-500">*</span></label>
+          <input id="consultName" type="text" required placeholder="VD: Nguyễn Minh Anh" class="w-full h-10 px-3.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8]" />
+        </div>
+        <div>
+          <label for="consultPhone" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Số điện thoại (10 số) <span class="text-rose-500">*</span></label>
+          <input id="consultPhone" type="tel" required placeholder="VD: 0912345678" class="w-full h-10 px-3.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8]" />
+          <p id="consultError" class="hidden mt-1 text-xs text-rose-500 font-medium"></p>
+        </div>
+        <div>
+          <label for="consultNote" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Ghi chú thêm</label>
+          <textarea id="consultNote" rows="2" placeholder="VD: Quan tâm màu Titan Xanh Băng / trả góp 0%..." class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8] resize-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeConsultModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Để sau</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] hover:brightness-110 text-white shadow-sm">Gửi yêu cầu tư vấn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CÀI ĐẶT GEMINI AI ==================== -->
+  <div id="aiSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-md rounded-2xl bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#0F172A] via-[#1D4ED8] to-[#4F46E5] text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Cài đặt kết nối Gemini AI</h3>
+          <p class="text-xs text-sky-100 mt-0.5">Tự động fallback về AI Kịch bản nếu chưa cấu hình</p>
+        </div>
+        <button type="button" onclick="closeAiSettingsModal()" class="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/15" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="handleAiSettingsSave(event)" class="p-5 space-y-4">
+        <div class="space-y-2">
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-[#F4F6FB] dark:bg-slate-800/60 cursor-pointer hover:border-[#1D4ED8]">
+            <input type="radio" name="aiMode" value="proxy" class="mt-0.5 accent-[#1D4ED8]" onchange="toggleAiModeFields()" />
+            <div class="text-xs">
+              <p class="font-bold text-[#0F172A] dark:text-slate-100">Dùng Proxy Server (Cloudflare Worker)</p>
+              <p class="text-slate-500 dark:text-slate-400 mt-0.5">Khuyên dùng khi deploy công khai trên GitHub Pages.</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-[#F4F6FB] dark:bg-slate-800/60 cursor-pointer hover:border-[#1D4ED8]">
+            <input type="radio" name="aiMode" value="apikey" class="mt-0.5 accent-[#1D4ED8]" onchange="toggleAiModeFields()" />
+            <div class="text-xs">
+              <p class="font-bold text-[#0F172A] dark:text-slate-100">Chế độ Demo nội bộ (Nhập API Key tạm)</p>
+              <p class="text-slate-500 dark:text-slate-400 mt-0.5">Lưu trong <code>localStorage</code> trình duyệt, không lộ key.</p>
+            </div>
+          </label>
+        </div>
+        <div id="proxyFieldWrap">
+          <label for="aiProxyInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">URL Cloudflare Worker</label>
+          <input id="aiProxyInput" type="url" placeholder="https://apple-duo-proxy.yourname.workers.dev" class="w-full h-10 px-3.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8]" />
+        </div>
+        <div id="apiKeyFieldWrap" class="hidden">
+          <label for="aiKeyInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Gemini API Key</label>
+          <input id="aiKeyInput" type="password" placeholder="AIzaSy..." class="w-full h-10 px-3.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-[#1D4ED8]" />
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" onclick="clearAiSettings()" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40">Xóa &amp; dùng Demo</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeAiSettingsModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Đóng</button>
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] text-white shadow-sm">Lưu cài đặt</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ==================== CẤU HÌNH NHANH ====================
+    // Dán link URL Cloudflare Worker vào đây để bật Gemini AI qua Proxy
+    const GEMINI_PROXY_URL = "";
+    const STORAGE_KEYS = {
+      CHAT: 'apple_duo_chat_history_v4',
+      ORDERS: 'apple_duo_consult_orders_v4',
+      THEME: 'apple_duo_theme_v1',
+      AI_CFG: 'apple_duo_ai_config_v1',
+    };
+
+    const SYSTEM_INSTRUCTION = `
+Bạn là Trợ lý AI tư vấn bán hàng chuyên nghiệp của "Apple Duo Concept" (website demo phục vụ học tập, không phải Apple Store chính thức).
+Trả lời ngắn gọn, thân thiện, 100% tiếng Việt tự nhiên (có thể dùng **in đậm**).
+Danh mục:
+- iPhone Duo (Concept gập đôi OLED 7.6" + màn phụ 6.2", 3 màu Titan Xanh Băng / Đen Obsidian / Bạc Ánh Kim, giá dự kiến từ 49.990.000đ)
+- iPhone 18 Pro Max (Concept dạng thanh 6.9", chip A20 Pro dự kiến, giá dự kiến từ 39.990.000đ)
+- iPhone 16 Pro Max (Sẵn hàng, chip A18 Pro, giá từ 34.990.000đ)
+- MacBook Air M3 13" (Pin 18h, giá từ 27.990.000đ)
+- iPad Air M2 11" (Apple Pencil Pro, giá từ 16.990.000đ)
+- AirPods Pro 2 USB-C (Chống ồn ANC, giá từ 5.990.000đ)
+Chính sách: Trả góp 0% (6-12 tháng, CCCD), bảo hành 12 tháng, 1 đổi 1 30 ngày, HSSV giảm 500k MacBook/iPad, thu cũ trợ giá đến 2 triệu.
+`.trim();
+
+    const PRODUCTS = [
+      {
+        id: 'iphone-duo',
+        name: 'iPhone Duo',
+        aliases: ['iphone duo', 'ip duo', 'duo', 'iphone gap', 'ip gap'],
+        category: 'iphone',
+        price: 'Dự kiến từ 49.990.000đ',
+        oldPrice: '',
+        shortPrice: 'Concept • 49.99tr',
+        badge: 'HOT • Chủ đạo',
+        summary: 'Mẫu iPhone màn hình gập đôi với bản lề Titan xanh băng, hỗ trợ 3 màu: Xanh Băng, Đen Obsidian và Bạc Ánh Kim.',
+        specs: 'Màn gập đôi OLED 7.6" • Màn phụ 6.2" • Bản lề Titan • Chip A-series Duo',
+        promo: 'Đăng ký sớm để nhận báo giá & gói dán màn hình gập demo.',
+        formFactor: 'Màn hình gập đôi (Foldable)',
+        performance: 'Chip A-series Duo (dự kiến tối ưu đa nhiệm kép)',
+        audience: 'Người thích công nghệ mới, đa nhiệm & sáng tạo',
+        gradient: 'from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5]',
+        accent: 'text-sky-100',
+        icon: 'duo',
+        question: 'Tư vấn chi tiết về iPhone Duo',
+      },
+      {
+        id: 'iphone-18-pro-max',
+        name: 'iPhone 18 Pro Max',
+        aliases: ['18 pro max', '18 prm', 'iphone 18', 'ip 18', '18pm'],
+        category: 'iphone',
+        price: 'Dự kiến từ 39.990.000đ',
+        oldPrice: '',
+        shortPrice: 'Concept • 39.99tr',
+        badge: 'Flagship tương lai',
+        summary: 'Thế hệ Pro Max dạng thanh tiếp theo (concept demo), tập trung vào chip tiến trình mới, AI on-device và camera tiềm vọng.',
+        specs: 'Màn 6.9" ProMotion 120Hz • Chip A20 Pro (dự kiến) • Camera tiềm vọng • Pin lớn',
+        promo: 'Giữ suất nhận báo giá sớm & ưu đãi thu cũ đổi mới đến 2.000.000đ.',
+        formFactor: 'Dạng thanh truyền thống (Viền siêu mỏng)',
+        performance: 'Chip A20 Pro (dự kiến mạnh nhất cho game & AI)',
+        audience: 'Người cần hiệu năng đỉnh, pin trâu & quay chụp',
+        gradient: 'from-[#1E3A8A] via-[#1D4ED8] to-[#4F46E5]',
+        accent: 'text-sky-100',
+        icon: 'phone',
+        question: 'Tư vấn chi tiết về iPhone 18 Pro Max',
+      },
+      {
+        id: 'iphone-16-pro-max',
+        name: 'iPhone 16 Pro Max',
+        aliases: ['16 pro max', '16 prm', 'iphone 16', 'ip 16'],
+        category: 'iphone',
+        price: '34.990.000đ',
+        oldPrice: '36.990.000đ',
+        shortPrice: 'Từ 34.990.000đ',
+        badge: 'Sẵn hàng',
+        summary: 'Flagship đang sẵn hàng với khung Titan, chip A18 Pro mạnh mẽ và camera Zoom quang học 5x ổn định.',
+        specs: 'Chip A18 Pro • Màn 6.9" OLED 120Hz • Camera Tele 5x • Khung Titan',
+        promo: 'Trợ giá thu cũ đến 2.000.000đ + Tặng dán màn hình cường lực.',
+        formFactor: 'Dạng thanh khung Titan (6.9")',
+        performance: 'Chip A18 Pro ổn định, sẵn hàng trải nghiệm ngay',
+        audience: 'Khách muốn mua dùng ngay, ổn định lâu dài',
+        gradient: 'from-[#0F172A] via-[#1E3A8A] to-[#1D4ED8]',
+        accent: 'text-sky-200',
+        icon: 'phone',
+        question: 'Tư vấn chi tiết về iPhone 16 Pro Max',
+      },
+      {
+        id: 'macbook-air-m3',
+        name: 'MacBook Air M3 13"',
+        aliases: ['macbook', 'mac', 'm3', 'laptop'],
+        category: 'mac',
+        price: '27.990.000đ',
+        oldPrice: '29.990.000đ',
+        shortPrice: 'Từ 27.990.000đ',
+        badge: 'Khuyên dùng SV',
+        summary: 'Laptop mỏng nhẹ pin trâu đến 18 giờ, lý tưởng cho sinh viên, lập trình cơ bản và văn phòng.',
+        specs: 'Chip Apple M3 • Màn Liquid Retina 13.6" • Pin 18 giờ • Siêu nhẹ 1.24kg',
+        promo: 'Giảm thêm 500.000đ cho HSSV + Trả góp 0% 6–12 tháng.',
+        formFactor: 'Laptop siêu mỏng nhẹ 13.6" (1.24kg)',
+        performance: 'Chip Apple M3 mát mẻ, pin 18 giờ',
+        audience: 'Sinh viên, dân văn phòng, hay di chuyển',
+        gradient: 'from-[#1D4ED8] to-[#0284C7]',
+        accent: 'text-sky-100',
+        icon: 'laptop',
+        question: 'Tư vấn chi tiết về MacBook Air M3 13"',
+      },
+      {
+        id: 'ipad-air-m2',
+        name: 'iPad Air M2 11"',
+        aliases: ['ipad', 'may tinh bang'],
+        category: 'ipad',
+        price: '16.990.000đ',
+        oldPrice: '18.490.000đ',
+        shortPrice: 'Từ 16.990.000đ',
+        badge: 'Học tập & Ghi chú',
+        summary: 'Máy tính bảng gọn nhẹ chip M2, kết hợp Apple Pencil Pro tuyệt vời để ghi chép và phác thảo.',
+        specs: 'Chip Apple M2 • Màn 11" sắc nét • Apple Pencil Pro • Pin cả ngày',
+        promo: 'Giảm thêm 500.000đ cho HSSV + Tặng dán màn hình.',
+        formFactor: 'Máy tính bảng 11" mỏng nhẹ',
+        performance: 'Chip Apple M2 mượt đa nhiệm học tập',
+        audience: 'Học sinh, sinh viên, người thích ghi chú tay',
+        gradient: 'from-[#0284C7] to-[#0EA5E9]',
+        accent: 'text-sky-100',
+        icon: 'tablet',
+        question: 'Tư vấn chi tiết về iPad Air M2 11"',
+      },
+      {
+        id: 'airpods-pro-2',
+        name: 'AirPods Pro 2 USB-C',
+        aliases: ['airpods', 'tai nghe'],
+        category: 'audio',
+        price: '5.990.000đ',
+        oldPrice: '6.490.000đ',
+        shortPrice: 'Từ 5.990.000đ',
+        badge: 'Phụ kiện hot',
+        summary: 'Tai nghe chống ồn chủ động ANC, âm thanh không gian và hộp sạc USB-C kháng bụi nước IP54.',
+        specs: 'Chống ồn chủ động ANC • Âm thanh không gian • IP54 • Sạc USB-C',
+        promo: 'Giảm ngay 200.000đ khi mua kèm iPhone, MacBook hoặc iPad.',
+        formFactor: 'Tai nghe in-ear không dây nhỏ gọn',
+        performance: 'Chip H2 chống ồn chủ động thông minh',
+        audience: 'Người nghe nhạc, học online, di chuyển nhiều',
+        gradient: 'from-[#4F46E5] to-[#1D4ED8]',
+        accent: 'text-indigo-100',
+        icon: 'audio',
+        question: 'Tư vấn chi tiết về AirPods Pro 2 USB-C',
+      },
+    ];
+
+    function getProductById(id) {
+      return PRODUCTS.find((p) => p.id === id) || null;
+    }
+
+    let messages = [];
+    let orders = [];
+    let aiConfig = { mode: 'proxy', proxyUrl: '', apiKey: '' };
+    let isTyping = false;
+
+    // Trạng thái widget xoay 360°
+    let currentAngle = 0;
+    let isAutoRotating = false;
+    let autoRotateRaf = null;
+    let isDragging360 = false;
+    let dragStartX = 0;
+    let dragStartAngle = 0;
+
+    const PRODUCT_PHOTOS = {
+      open: {src:'assets/duo-open.jpg',alt:'iPhone Duo mở phẳng với hai ứng dụng cạnh nhau',title:'Không gian rộng. Nhiều khả năng hơn.',caption:'Mở phẳng để khám phá màn hình bên trong.'},
+      half: {src:'assets/duo-half.jpg',alt:'iPhone Duo mở nghiêng như cuốn sách, hiển thị Mail',title:'Mở ra một góc nhìn mới.',caption:'Thiết kế gập mở linh hoạt như một cuốn sách.'},
+      closed: {src:'assets/duo-closed.jpg',alt:'iPhone Duo đóng gọn với màn hình ngoài đang bật',title:'Gập gọn. Luôn sẵn sàng.',caption:'Tiếp tục trải nghiệm trên màn hình bên ngoài.'},
+      back: {src:'assets/duo-back.jpg',alt:'Cận cảnh mặt lưng iPhone Duo Star White, camera kép và bản lề',title:'Tinh tế từ mọi phía.',caption:'Cận cảnh mặt lưng, camera kép và bản lề Titan.'}
+    };
+    const PHOTO_VIEWS = ['open', 'half', 'back', 'closed'];
+    let heroPhotoVersion = 0;
+    function showHeroPhoto(view) {
+      const photo = PRODUCT_PHOTOS[view];
+      if (!photo) return;
+      const book = document.getElementById('duoBook');
+      book.dataset.state = view === 'back' ? 'open' : view;
+      book.dataset.side = view === 'back' ? 'back' : 'front';
+      const img = document.getElementById('heroProductPhoto');
+      const version = ++heroPhotoVersion;
+      img.classList.add('is-changing');
+      const preload = new Image();
+      preload.onload = () => {
+        if (version !== heroPhotoVersion) return;
+        img.src = photo.src; img.alt = photo.alt;
+        img.classList.remove('is-changing');
+      };
+      preload.onerror = () => { if(version === heroPhotoVersion) img.classList.remove('is-changing'); };
+      preload.src = photo.src;
+      const caption = document.getElementById('productCaption');
+      caption.replaceChildren();
+      const title = document.createElement('strong'); title.textContent = photo.title;
+      caption.append(title, document.createTextNode(photo.caption));
+      document.querySelectorAll('[data-photo-view]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.photoView === view)));
+    }
+    function setDuoSide(side) { showHeroPhoto(side === 'back' ? 'back' : 'open'); }
+    function setDuoState(state) { showHeroPhoto(state); }
+    function preloadProductPhotos() {
+      Object.values(PRODUCT_PHOTOS).forEach(photo => { const img = new Image(); img.src = photo.src; });
+    }
+
+    function getAngleName(deg) {
+      const names = ['Mở phẳng','Mở nghiêng','Mặt sau','Đóng máy'];
+      return names[Math.min(3, Math.floor(deg / 90))] + ' · ' + (Math.min(3, Math.floor(deg / 90)) + 1) + '/4';
+    }
+    function set360Angle(deg) {
+      if (!Number.isFinite(deg)) return;
+      currentAngle = ((deg % 360) + 360) % 360;
+      const index = Math.min(3, Math.floor(currentAngle / 90));
+      const photo = PRODUCT_PHOTOS[PHOTO_VIEWS[index]];
+      const img = document.getElementById('widgetProductPhoto');
+      if (img && img.getAttribute('src') !== photo.src) {img.src = photo.src; img.alt = photo.alt;}
+      const slider = document.getElementById('angleSlider');
+      if (slider) {slider.value = index * 90; slider.setAttribute('aria-valuetext',getAngleName(currentAngle));}
+      const label = document.getElementById('angleLabel');
+      if (label) label.textContent = getAngleName(currentAngle);
+    }
+    function stepAutoRotate() {
+      if (!isAutoRotating) return;
+      set360Angle(currentAngle + 0.55);
+      autoRotateRaf = requestAnimationFrame(stepAutoRotate);
+    }
+
+    function toggleAutoRotate() {
+      isAutoRotating = !isAutoRotating;
+      const btn = document.getElementById('autoRotateBtn');
+      if (isAutoRotating) {
+        btn.textContent = 'Tạm dừng';
+        btn.className = 'shrink-0 px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#4F46E5] text-white shadow-sm hover:brightness-110 transition-all';
+        autoRotateRaf = requestAnimationFrame(stepAutoRotate);
+      } else {
+        btn.textContent = 'Tự chuyển';
+        btn.className = 'shrink-0 px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] text-white shadow-sm hover:brightness-110 transition-all';
+        cancelAnimationFrame(autoRotateRaf);
+      }
+    }
+
+    function init360Drag() {
+      const stage = document.getElementById('stage360');
+      if (!stage) return;
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isDragging360 = true;
+        dragStartX = e.clientX;
+        dragStartAngle = currentAngle;
+        if (isAutoRotating) toggleAutoRotate();
+        stage.setPointerCapture?.(e.pointerId);
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging360) return;
+        const deltaX = e.clientX - dragStartX;
+        set360Angle(dragStartAngle + deltaX * 1.15);
+      });
+      const stop = () => { isDragging360 = false; };
+      stage.addEventListener('lostpointercapture', stop);
+      stage.addEventListener('pointerup', stop);
+      stage.addEventListener('pointercancel', stop);
+      set360Angle(0);
+    }
+
+    function toggle360Panel() {
+      if (window.innerWidth >= 1024) return;
+      const body = document.getElementById('widget360Body');
+      const chev = document.getElementById('chevron360');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      chev.classList.toggle('rotate-180', isHidden);
+    }
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.1 });
+      els.forEach((el) => io.observe(el));
+    }
+
+    function scrollToChatAndAsk(q) {
+      document.getElementById('chatSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => sendUserMessage(q), 380);
+    }
+
+    // 4. TIỆN ÍCH CHUNG
+    function getCurrentTime() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function formatSimpleMarkdown(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    }
+
+    function stripHtmlTags(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      return (div.textContent || div.innerText || '').trim();
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ').trim()
+        .replace(/\b(\d+)\s*pm\b/g, '$1 pro max')
+        .replace(/\bprm\b/g, 'pro max')
+        .replace(/\bpm\b/g, 'pro max')
+        .replace(/\bip\b/g, 'iphone')
+        .replace(/\s+/g, ' ').trim();
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function scrollChatToBottom() {
+      const c = document.getElementById('chatMessages');
+      requestAnimationFrame(() => c.scrollTo({ top: c.scrollHeight, behavior: 'smooth' }));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(messages));
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const c = localStorage.getItem(STORAGE_KEYS.CHAT);
+        const o = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        const a = localStorage.getItem(STORAGE_KEYS.AI_CFG);
+        if (c) messages = JSON.parse(c);
+        if (o) orders = JSON.parse(o);
+        if (a) aiConfig = { ...aiConfig, ...JSON.parse(a) };
+      } catch (e) {}
+    }
+
+    // 5. CÀI ĐẶT & GỌI GEMINI AI (SMART HYBRID)
+    function getEffectiveAiEndpoint() {
+      const proxyUrl = (aiConfig.mode === 'proxy' ? aiConfig.proxyUrl : '').trim() || GEMINI_PROXY_URL.trim();
+      const apiKey = (aiConfig.mode === 'apikey' ? aiConfig.apiKey : '').trim();
+      if (proxyUrl) return { type: 'proxy', value: proxyUrl };
+      if (apiKey) return { type: 'apikey', value: apiKey };
+      return null;
+    }
+
+    function updateAiStatusBadge() {
+      const dot = document.getElementById('aiStatusDot');
+      const text = document.getElementById('aiStatusText');
+      const ep = getEffectiveAiEndpoint();
+      if (ep) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        text.className = 'text-[11.5px] font-semibold text-emerald-600 dark:text-emerald-400 truncate';
+        text.textContent = ep.type === 'proxy' ? 'Gemini AI Live (Proxy)' : 'Gemini AI Live (Demo Key)';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.className = 'text-[11.5px] font-semibold text-amber-600 dark:text-amber-400 truncate';
+        text.textContent = 'AI Kịch bản (Demo)';
+      }
+    }
+
+    function toggleAiModeFields() {
+      const mode = document.querySelector('input[name="aiMode"]:checked')?.value || 'proxy';
+      document.getElementById('proxyFieldWrap').classList.toggle('hidden', mode !== 'proxy');
+      document.getElementById('apiKeyFieldWrap').classList.toggle('hidden', mode !== 'apikey');
+    }
+
+    function openAiSettingsModal() {
+      const modal = document.getElementById('aiSettingsModal');
+      const mode = aiConfig.mode === 'apikey' ? 'apikey' : 'proxy';
+      document.querySelector(`input[name="aiMode"][value="${mode}"]`).checked = true;
+      document.getElementById('aiProxyInput').value = aiConfig.proxyUrl || GEMINI_PROXY_URL || '';
+      document.getElementById('aiKeyInput').value = aiConfig.apiKey || '';
+      toggleAiModeFields();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAiSettingsModal() {
+      const modal = document.getElementById('aiSettingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAiSettingsSave(e) {
+      e.preventDefault();
+      const mode = document.querySelector('input[name="aiMode"]:checked')?.value || 'proxy';
+      aiConfig = {
+        mode,
+        proxyUrl: document.getElementById('aiProxyInput').value.trim(),
+        apiKey: document.getElementById('aiKeyInput').value.trim(),
+      };
+      try { localStorage.setItem(STORAGE_KEYS.AI_CFG, JSON.stringify(aiConfig)); } catch (err) {}
+      updateAiStatusBadge();
+      closeAiSettingsModal();
+      showToast(getEffectiveAiEndpoint() ? 'Đã bật kết nối Gemini AI Live!' : 'Đang dùng chế độ AI Kịch bản (Demo)');
+    }
+
+    function clearAiSettings() {
+      aiConfig = { mode: 'proxy', proxyUrl: '', apiKey: '' };
+      try { localStorage.removeItem(STORAGE_KEYS.AI_CFG); } catch (err) {}
+      document.getElementById('aiProxyInput').value = '';
+      document.getElementById('aiKeyInput').value = '';
+      updateAiStatusBadge();
+      closeAiSettingsModal();
+      showToast('Đã xóa cài đặt AI — chuyển về AI Kịch bản (Demo)');
+    }
+
+    async function callGeminiAI(historyMsgs) {
+      const ep = getEffectiveAiEndpoint();
+      if (!ep) throw new Error('NO_CONFIG');
+      const recent = historyMsgs.slice(-10).map((m) => ({
+        role: m.sender === 'user' ? 'user' : 'model',
+        text: m.rawText || stripHtmlTags(m.text || m.html || ''),
+      }));
+      if (ep.type === 'proxy') {
+        const res = await fetch(ep.value, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: recent }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.reply) throw new Error(data?.error || 'Proxy error');
+        return data.reply;
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(ep.value)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+          contents: recent.map((r) => ({ role: r.role, parts: [{ text: r.text }] })),
+          generationConfig: { temperature: 0.7, maxOutputTokens: 600 },
+        }),
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!res.ok || !reply) throw new Error(data?.error?.message || 'Gemini API error');
+      return reply;
+    }
+
+    // 6. KHỚP SẢN PHẨM, DARK MODE, RENDER UI
+    function matchProductsFromQuery(rawInput) {
+      const nq = normalizeText(rawInput);
+      if (!nq) return [];
+      const found = [];
+      PRODUCTS.forEach((product) => {
+        const set = new Set([product.name, ...product.aliases].map((a) => normalizeText(a)));
+        let bestScore = 0, bestPos = Infinity;
+        set.forEach((alias) => {
+          if (!alias) return;
+          const re = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=\\s|$)`);
+          const m = re.exec(nq);
+          if (m) {
+            const score = alias.length * 10 + (nq === alias ? 500 : 0);
+            if (score > bestScore) { bestScore = score; bestPos = m.index; }
+          }
+        });
+        if (bestScore > 0) found.push({ product, score: bestScore, pos: bestPos });
+      });
+      found.sort((a, b) => b.score - a.score || a.pos - b.pos);
+      const selected = found.slice(0, 3);
+      if (selected.length >= 2) selected.sort((a, b) => a.pos - b.pos);
+      return selected.map((x) => x.product);
+    }
+
+    function extractUnknownModelQuery(rawInput) {
+      const norm = normalizeText(rawInput);
+      if (!norm) return '';
+      const patterns = [
+        /\b(mac studio|mac mini|mac pro|vision pro|apple watch|watch ultra|imac)(?:\s+(?:m\d|ultra|pro|max|air|se|\d+)){0,3}\b/,
+        /\b(iphone|ipad|macbook|airpods)\s+(?:(?:\d+[a-z]?|fold|flip|duo|neo|slim|lite|mini|ultra|studio|se|max|pro|plus|air)(?:\s+(?:\d+[a-z]?|fold|flip|duo|neo|slim|lite|mini|ultra|studio|se|max|pro|plus|air)){0,3})\b/,
+      ];
+      let found = '';
+      for (const re of patterns) {
+        const m = norm.match(re);
+        if (m) { found = m[0]; break; }
+      }
+      if (!found) return '';
+      return found.split(/\s+/).map((w) => {
+        if (w === 'iphone') return 'iPhone';
+        if (w === 'ipad') return 'iPad';
+        if (w === 'macbook') return 'MacBook';
+        if (w === 'imac') return 'iMac';
+        if (w === 'airpods') return 'AirPods';
+        if (w === 'se') return 'SE';
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      }).join(' ').trim();
+    }
+
+    function getProductIconSvg(type, cls = 'w-5 h-5') {
+      if (type === 'duo') return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="9" height="17" rx="2"/><rect x="12.5" y="3.5" width="9" height="17" rx="2"/><path stroke-linecap="round" d="M12 5v14"/></svg>`;
+      if (type === 'phone') return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10 5.5h4M11 18.5h2"/></svg>`;
+      if (type === 'laptop') return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.8"/><path stroke-linecap="round" d="M2 18.5h20"/></svg>`;
+      if (type === 'tablet') return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2"/><circle cx="12" cy="17.8" r="0.8" fill="currentColor"/></svg>`;
+      if (type === 'draft') return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>`;
+      return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5a7.5 7.5 0 1115 0v4a2 2 0 01-2 2h-1a1.5 1.5 0 01-1.5-1.5v-3A1.5 1.5 0 0116.5 12.5h3M4.5 12.5h3A1.5 1.5 0 019 14v3a1.5 1.5 0 01-1.5 1.5h-1a2 2 0 01-2-2v-4z"/></svg>`;
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').innerHTML = isDark
+        ? `<svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`
+        : `<svg class="w-3.5 h-3.5 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
+      document.getElementById('themeLabel').textContent = isDark ? 'Sáng' : 'Tối';
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(STORAGE_KEYS.THEME, next); } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'light'; } catch (e) {}
+      applyTheme(saved);
+    }
+
+    function renderSecondaryProducts() {
+      document.getElementById('secondaryProductsList').innerHTML = PRODUCTS.filter((p) => p.id !== 'iphone-duo').map((p) => `
+        <button type="button" onclick="askAboutProduct('${escapeHtml(p.id)}')" class="w-full text-left flex items-center gap-2.5 p-2 rounded-xl bg-[#F4F6FB] dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-700 border border-[#E2E8F0] dark:border-slate-700/70 transition-all">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${p.gradient} text-white flex items-center justify-center shrink-0">
+            ${getProductIconSvg(p.icon, 'w-4 h-4')}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[12px] font-bold text-[#0F172A] dark:text-slate-100 truncate">${escapeHtml(p.name)}</p>
+            <p class="text-[10.5px] font-semibold text-[#1D4ED8] dark:text-sky-400 truncate">${escapeHtml(p.shortPrice)}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function askAboutProduct(id) {
+      const p = getProductById(id);
+      if (!p) return;
+      document.getElementById('chatSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      sendUserMessage(p.question);
+    }
+
+    function renderConsultSelectOptions() {
+      document.getElementById('consultProduct').innerHTML = PRODUCTS.map((p) =>
+        `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.shortPrice)})</option>`
+      ).join('') + `<option value="Tư vấn chung">Tư vấn chọn máy theo nhu cầu</option>`;
+    }
+
+    function renderOrders() {
+      document.getElementById('orderCountBadge').textContent = orders.length;
+      const list = document.getElementById('ordersList');
+      const clearBtn = document.getElementById('clearOrdersBtn');
+      if (!orders.length) {
+        clearBtn.classList.add('hidden');
+        list.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400 text-center py-4">Chưa có đơn tư vấn nào. Bấm <strong>Đăng ký tư vấn ngay</strong> trên thẻ sản phẩm hoặc gửi SĐT vào chat.</p>`;
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+      list.innerHTML = orders.map((o) => `
+        <div class="p-2.5 rounded-xl bg-[#F4F6FB] dark:bg-slate-800/80 border border-[#E2E8F0] dark:border-slate-700">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-xs font-bold text-[#0F172A] dark:text-slate-100">${escapeHtml(o.product)}</p>
+            <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-sky-300">Đã lưu</span>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(o.name || 'Khách hàng')} • ${escapeHtml(o.phone)}</p>
+          ${o.note ? `<p class="text-[11px] text-slate-500 italic mt-0.5">“${escapeHtml(o.note)}”</p>` : ''}
+          <p class="text-[10px] text-slate-400 mt-1">${escapeHtml(o.time)}</p>
+        </div>
+      `).join('');
+    }
+
+    function clearOrders() {
+      orders = [];
+      saveState();
+      renderOrders();
+      showToast('Đã xóa danh sách đơn tư vấn demo');
+    }
+
+    function focusOrdersPanel() {
+      const s = document.getElementById('ordersSection');
+      s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      s.classList.remove('highlight-pulse');
+      void s.offsetWidth;
+      s.classList.add('highlight-pulse');
+    }
+
+    function buildProductCardHtml(id) {
+      const p = getProductById(id);
+      if (!p) return '';
+      return `
+        <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 shadow-card w-full max-w-[290px]">
+          <div class="px-3.5 py-3 bg-gradient-to-br ${p.gradient} text-white flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <span class="inline-block text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 ${p.accent} mb-1">${escapeHtml(p.badge)}</span>
+              <h4 class="font-bold text-[14.5px] leading-snug">${escapeHtml(p.name)}</h4>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              ${getProductIconSvg(p.icon, 'w-5 h-5')}
+            </div>
+          </div>
+          <div class="p-3 space-y-2">
+            <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.specs)}</p>
+            <div class="flex items-baseline flex-wrap gap-x-2">
+              <span class="text-sm font-extrabold text-[#1D4ED8] dark:text-sky-400">${escapeHtml(p.price)}</span>
+              ${p.oldPrice ? `<span class="text-[10.5px] line-through text-slate-400">${escapeHtml(p.oldPrice)}</span>` : ''}
+            </div>
+            <div class="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/50 px-2.5 py-1.5 text-[11px] text-[#1E3A8A] dark:text-sky-200">
+              ${escapeHtml(p.promo)}
+            </div>
+            <button type="button" data-product="${escapeHtml(p.name)}" onclick="openConsultModal(this.dataset.product)" class="w-full py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] hover:brightness-110 text-white shadow-sm transition-all">
+              Đăng ký tư vấn ngay
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildComparisonTableHtml(ids) {
+      const items = ids.map((id) => getProductById(id)).filter(Boolean);
+      if (items.length < 2) return '';
+      const head = items.map((p) => `<th class="px-2.5 py-2 text-left font-bold text-[#0F172A] dark:text-slate-100 border-b border-[#E2E8F0] dark:border-slate-700 whitespace-nowrap">${escapeHtml(p.name)}</th>`).join('');
+      const row = (label, fn) => `<tr class="border-b border-slate-100 dark:border-slate-800 last:border-b-0"><td class="px-2.5 py-2 font-semibold text-slate-500 whitespace-nowrap align-top">${label}</td>${items.map((p) => `<td class="px-2.5 py-2 text-slate-700 dark:text-slate-200 align-top">${escapeHtml(fn(p))}</td>`).join('')}</tr>`;
+      return `
+        <div class="mt-2.5 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-700 shadow-soft">
+          <div class="px-3 py-2 bg-blue-50 dark:bg-slate-800 border-b border-[#E2E8F0] dark:border-slate-700 text-xs font-bold text-[#1D4ED8] dark:text-sky-300">Bảng tóm tắt so sánh nhanh</div>
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-[11px] min-w-[340px]">
+              <thead class="bg-[#F4F6FB] dark:bg-slate-800/50"><tr><th class="px-2.5 py-2 text-left font-semibold text-slate-400 border-b border-[#E2E8F0] dark:border-slate-700">Tiêu chí</th>${head}</tr></thead>
+              <tbody>
+                ${row('Thiết kế', (p) => p.formFactor)}
+                ${row('Hiệu năng dự kiến', (p) => p.performance)}
+                ${row('Đối tượng', (p) => p.audience)}
+                ${row('Giá tham khảo', (p) => p.price)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildDynamicProductCard(query) {
+      const modelName = String(query || '').trim() || 'Sản phẩm mới';
+      return `
+        <div class="mt-2.5 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-dashed border-[#0EA5E9] shadow-card max-w-[320px]">
+          <div class="px-3.5 py-3 bg-gradient-to-br from-[#0F172A] via-[#1D4ED8] to-[#4F46E5] text-white flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <span class="inline-block text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-sky-100 mb-1">Bản nháp / Chờ cập nhật giá demo</span>
+              <h4 class="font-bold text-[14.5px] leading-snug break-words">${escapeHtml(modelName)}</h4>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">${getProductIconSvg('draft', 'w-5 h-5')}</div>
+          </div>
+          <div class="p-3 space-y-2">
+            <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed">Mã <strong>${escapeHtml(modelName)}</strong> chưa có trong catalog demo. Bạn có thể đăng ký nhận báo giá sớm hoặc so sánh nhanh:</p>
+            <button type="button" data-product="${escapeHtml(modelName)}" onclick="openConsultModal(this.dataset.product)" class="w-full py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#1D4ED8] to-[#0EA5E9] text-white">Đăng ký nhận báo giá</button>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="sendQuickReply('iPhone Duo')" class="px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-[#1D4ED8] dark:text-sky-300 border border-blue-200 dark:border-blue-800">So sánh iPhone Duo</button>
+              <button type="button" onclick="sendQuickReply('iPhone 18 Pro Max')" class="px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-[#4F46E5] dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">So sánh 18 Pro Max</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildActionsHtml(actions) {
+      if (!actions || !actions.length) return '';
+      return `<div class="mt-2 flex flex-wrap gap-1.5">${actions.map((act) => act.type === 'modal'
+        ? `<button type="button" data-product="${escapeHtml(act.payload)}" onclick="openConsultModal(this.dataset.product)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] hover:bg-blue-600 text-white shadow-sm">${escapeHtml(act.label)}</button>`
+        : `<button type="button" data-reply="${escapeHtml(act.payload)}" onclick="sendQuickReply(this.dataset.reply)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-blue-50 text-[#1D4ED8] dark:text-sky-300 border border-blue-200 dark:border-slate-700">${escapeHtml(act.label)}</button>`
+      ).join('')}</div>`;
+    }
+
+    function createMessageElement(msg) {
+      const el = document.createElement('div');
+      el.className = 'msg-animate';
+      if (msg.sender === 'user') {
+        el.innerHTML = `<div class="flex flex-col items-end"><div class="max-w-[82%] px-4 py-2.5 rounded-2xl rounded-br-md bg-gradient-to-br from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] text-white text-[13.5px] leading-relaxed shadow-sm break-words">${escapeHtml(msg.text)}</div><span class="mt-1 mr-1 text-[10.5px] text-slate-400">${escapeHtml(msg.time)}</span></div>`;
+      } else {
+        const ids = msg.products || [];
+        const compareHtml = msg.showComparison && ids.length >= 2 ? buildComparisonTableHtml(ids) : '';
+        const cardsHtml = ids.length ? `<div class="mt-2.5 flex flex-wrap gap-2.5">${ids.map((id) => buildProductCardHtml(id)).join('')}</div>` : '';
+        const draftHtml = (msg.dynamicProducts || []).map((q) => buildDynamicProductCard(q)).join('');
+        const tag = msg.source === 'gemini' ? '<span class="ml-1.5 text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">Gemini</span>' : '';
+        el.innerHTML = `<div class="flex items-end gap-2.5"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#1D4ED8] via-[#0EA5E9] to-[#4F46E5] flex items-center justify-center text-white shrink-0 mb-5"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg></div><div class="min-w-0 max-w-[90%] sm:max-w-[85%]"><div class="px-4 py-3 rounded-2xl rounded-bl-md bg-white dark:bg-slate-800 border border-[#E2E8F0] dark:border-slate-700 text-[#0F172A] dark:text-slate-100 text-[13.5px] leading-relaxed shadow-soft">${msg.html || escapeHtml(msg.text)}</div>${compareHtml}${cardsHtml}${draftHtml}${buildActionsHtml(msg.actions)}<span class="block mt-1 ml-1 text-[10.5px] text-slate-400">Trợ lý AI • ${escapeHtml(msg.time)}${tag}</span></div></div>`;
+      }
+      return el;
+    }
+
+    function renderAllMessages() {
+      const c = document.getElementById('chatMessages');
+      c.innerHTML = `<div class="flex justify-center"><span class="text-[11px] font-medium px-3 py-1 rounded-full bg-white dark:bg-slate-800 text-slate-400 border border-[#E2E8F0] dark:border-slate-700">Phiên tư vấn • Apple Duo Concept (Demo)</span></div>`;
+      messages.forEach((m) => c.appendChild(createMessageElement(m)));
+      scrollChatToBottom();
+    }
+
+    function appendMessage(msg) {
+      messages.push(msg);
+      saveState();
+      document.getElementById('chatMessages').appendChild(createMessageElement(msg));
+      scrollChatToBottom();
+    }
+
+    // 7. KỊCH BẢN MOCK AI THÔNG MINH
+    function generateMockResponse(rawInput) {
+      const clean = normalizeText(rawInput);
+
+      const phoneMatch = rawInput.replace(/[\s.\-]/g, '').match(/0\d{9}/);
+      if (phoneMatch) {
+        const phone = phoneMatch[0];
+        orders.unshift({ product: 'Tư vấn trực tiếp qua Chat', name: 'Khách hàng để lại SĐT', phone, note: rawInput.length > 14 ? rawInput : 'Yêu cầu gọi lại', time: `Hôm nay, ${getCurrentTime()}` });
+        saveState();
+        renderOrders();
+        return {
+          html: `<p>Đã ghi nhận số điện thoại: <strong class="text-[#1D4ED8] dark:text-sky-400">${escapeHtml(phone)}</strong>.</p><p class="mt-1">Chuyên viên <strong>Apple Duo</strong> sẽ liên hệ trong <strong>5 phút</strong> ạ!</p>`,
+          actions: [{ label: 'Xem iPhone Duo', payload: 'iPhone Duo' }, { label: 'Xem 18 Pro Max', payload: 'iPhone 18 Pro Max' }],
+        };
+      }
+
+      const matched = matchProductsFromQuery(rawInput);
+      const unknownModel = matched.length === 0 ? extractUnknownModelQuery(rawInput) : '';
+
+      if (unknownModel) {
+        return {
+          html: `<p>Mã <strong>${escapeHtml(unknownModel)}</strong> chưa có trong catalog demo nên mình không gán nhầm sang iPhone 16 Pro Max. Mình đã tạo <strong>thẻ bản nháp</strong> bên dưới:</p>`,
+          dynamicProducts: [unknownModel],
+        };
+      }
+      if (matched.length >= 2) {
+        const names = matched.map((p) => `<strong>${escapeHtml(p.name)}</strong>`).join(' và ');
+        return {
+          html: `<p>Dưới đây là <strong>bảng tóm tắt so sánh nhanh</strong> và thẻ đăng ký riêng cho ${names}:</p>`,
+          products: matched.map((p) => p.id),
+          showComparison: true,
+        };
+      }
+      if (matched.length === 1) {
+        const p = matched[0];
+        return {
+          html: `<p>Thông tin chi tiết về <strong>${escapeHtml(p.name)}</strong>:</p><p class="mt-1 text-slate-600 dark:text-slate-300 text-[13px]">${escapeHtml(p.summary)}</p>`,
+          products: [p.id],
+          actions: p.id === 'iphone-duo' || p.id === 'iphone-18-pro-max'
+            ? [{ label: 'So sánh Duo & 18 PRM', payload: 'So sánh ip duo và 18 prm' }, { label: 'Bảng giá & trả góp 0%', payload: 'Bảng giá & trả góp 0%' }]
+            : [{ label: 'Bảng giá & trả góp 0%', payload: 'Bảng giá & trả góp 0%' }, { label: 'Chính sách bảo hành', payload: 'Chính sách bảo hành' }],
+        };
+      }
+
+      if (/^(chao|xin chao|hi|hello|hey|alo|ad|shop|bot)\b/.test(clean)) {
+        return {
+          html: `<p>Chào bạn! Chào mừng đến với <strong>Apple Duo Concept</strong>. Bạn muốn xem <strong>iPhone Duo</strong>, <strong>iPhone 18 Pro Max</strong> hay so sánh 2 máy cùng lúc?</p>`,
+          actions: [{ label: 'iPhone Duo', payload: 'iPhone Duo' }, { label: 'iPhone 18 Pro Max', payload: 'iPhone 18 Pro Max' }, { label: 'So sánh Duo & 18 PRM', payload: 'So sánh ip duo và 18 prm' }],
+        };
+      }
+      if (/\b(sinh vien|hoc tap|hoc|van phong|ngan sach|nen mua|hssv)\b/.test(clean)) {
+        return {
+          html: `<p>Với nhu cầu <strong>học tập &amp; sinh viên</strong>, Apple Duo gợi ý 2 lựa chọn tối ưu (giảm thêm <strong>500.000đ HSSV</strong>):</p>`,
+          products: ['macbook-air-m3', 'ipad-air-m2'],
+          showComparison: true,
+        };
+      }
+      if (/\b(iphone|dien thoai)\b/.test(clean)) {
+        return {
+          html: `<p>Hiện tại <strong>Apple Duo Concept</strong> có 3 dòng iPhone. Bạn muốn xem mẫu nào ạ?</p>`,
+          actions: [{ label: 'iPhone Duo (Gập đôi)', payload: 'iPhone Duo' }, { label: 'iPhone 18 Pro Max', payload: 'iPhone 18 Pro Max' }, { label: 'iPhone 16 Pro Max', payload: 'iPhone 16 Pro Max' }],
+        };
+      }
+      if (/\b(gia|bao nhieu|tra gop|lai suat|bang gia|thu cu)\b/.test(clean)) {
+        const rows = PRODUCTS.map((p, i) => `<div class="flex justify-between gap-2 px-3 py-2 ${i % 2 === 0 ? 'bg-[#F4F6FB] dark:bg-slate-900/60' : ''} ${i < PRODUCTS.length - 1 ? 'border-b border-[#E2E8F0] dark:border-slate-700' : ''}"><span>${escapeHtml(p.name)}</span><strong class="text-[#1D4ED8] dark:text-sky-400 text-right">${escapeHtml(p.price)}</strong></div>`).join('');
+        return {
+          html: `<p><strong>Bảng giá tham khảo tại Apple Duo Concept:</strong></p><div class="mt-2 rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-700 text-xs">${rows}</div><p class="mt-2">Hỗ trợ <strong>trả góp 0%</strong> (6–12 tháng, CCCD) &amp; <strong>thu cũ đổi mới</strong> trợ giá đến <strong>2.000.000đ</strong>.</p>`,
+          actions: [{ label: 'Đăng ký tư vấn trả góp', type: 'modal', payload: 'iPhone Duo' }, { label: 'Ưu đãi hôm nay', payload: 'Ưu đãi hôm nay' }],
+        };
+      }
+      if (/\b(bao hanh|doi tra|loi|chinh hang)\b/.test(clean)) {
+        return {
+          html: `<p><strong>Chính sách bảo hành (Demo):</strong> Bảo hành chính hãng <strong>12 tháng</strong>, <strong>1 đổi 1 trong 30 ngày đầu</strong> nếu lỗi nhà sản xuất và hỗ trợ chuyển dữ liệu miễn phí.</p>`,
+          actions: [{ label: 'Địa chỉ & giao hàng', payload: 'Địa chỉ & giao hàng' }, { label: 'Xem iPhone Duo', payload: 'iPhone Duo' }],
+        };
+      }
+      if (/\b(khuyen mai|uu dai|giam gia|voucher|sale|qua tang)\b/.test(clean)) {
+        return {
+          html: `<p><strong>3 ưu đãi nổi bật hôm nay:</strong></p><ol class="mt-1.5 space-y-1 text-[13px] list-decimal list-inside text-slate-600 dark:text-slate-300"><li>Giảm thêm <strong>500.000đ</strong> cho HSSV (MacBook &amp; iPad).</li><li>Thu cũ đổi mới trợ giá đến <strong>2.000.000đ</strong>.</li><li>Tặng dán màn hình cường lực cao cấp.</li></ol>`,
+          actions: [{ label: 'Giữ ưu đãi ngay', type: 'modal', payload: 'iPhone Duo' }],
+        };
+      }
+      if (/\b(dia chi|o dau|ship|giao hang|freeship|hotline|lien he|gio mo cua)\b/.test(clean)) {
+        return {
+          html: `<p><strong>Cơ sở Hà Nội - Demo</strong> (8:30 – 21:30 hàng ngày) • Hotline giả lập: <strong>0900 123 456</strong>.<br>Giao nhanh nội thành <strong>2 giờ</strong> • <strong>Freeship toàn quốc</strong>.</p>`,
+          actions: [{ label: 'Đặt lịch trải nghiệm', type: 'modal', payload: 'iPhone Duo' }],
+        };
+      }
+      if (/\b(mua|dat hang|tu van|sdt|so dien thoai)\b/.test(clean)) {
+        return {
+          html: `<p>Bạn có thể gửi trực tiếp <strong>số điện thoại 10 chữ số</strong> vào khung chat hoặc bấm nút bên dưới:</p>`,
+          actions: [{ label: 'Đăng ký tư vấn ngay', type: 'modal', payload: 'iPhone Duo' }],
+        };
+      }
+      return {
+        html: `<p>Mình chưa rõ câu hỏi bạn vừa nhập, nhưng mình tư vấn rất nhanh về <strong>iPhone Duo, 18 Pro Max, MacBook, iPad, trả góp 0%</strong> và bảo hành:</p>`,
+        actions: [{ label: 'iPhone Duo', payload: 'iPhone Duo' }, { label: 'So sánh Duo & 18 PRM', payload: 'So sánh ip duo và 18 prm' }, { label: 'Bảng giá & trả góp 0%', payload: 'Bảng giá & trả góp 0%' }],
+      };
+    }
+
+    // 8. LUỒNG GỬI TIN NHẮN (HYBRID)
+    function setTyping(visible) {
+      isTyping = visible;
+      document.getElementById('typingIndicator').classList.toggle('hidden', !visible);
+      if (visible) scrollChatToBottom();
+    }
+
+    async function sendUserMessage(text) {
+      const trimmed = String(text || '').trim();
+      if (!trimmed || isTyping) return;
+      appendMessage({ sender: 'user', text: trimmed, rawText: trimmed, time: getCurrentTime() });
+      document.getElementById('messageInput').value = '';
+      setTyping(true);
+
+      const hasPhone = Boolean(trimmed.replace(/[\s.\-]/g, '').match(/0\d{9}/));
+      const matchedCatalog = matchProductsFromQuery(trimmed);
+      const ep = getEffectiveAiEndpoint();
+
+      if (ep && !hasPhone) {
+        try {
+          const replyText = await callGeminiAI(messages);
+          setTyping(false);
+          appendMessage({
+            sender: 'bot',
+            html: formatSimpleMarkdown(replyText),
+            rawText: replyText,
+            products: matchedCatalog.length ? matchedCatalog.map((p) => p.id) : [],
+            showComparison: matchedCatalog.length >= 2,
+            source: 'gemini',
+            time: getCurrentTime(),
+          });
+          return;
+        } catch (err) {
+          showToast('Không kết nối được Gemini AI — chuyển về AI Kịch bản');
+        }
+      }
+
+      setTimeout(() => {
+        const reply = generateMockResponse(trimmed);
+        setTyping(false);
+        appendMessage({
+          sender: 'bot',
+          html: reply.html,
+          rawText: stripHtmlTags(reply.html),
+          products: reply.products || [],
+          dynamicProducts: reply.dynamicProducts || [],
+          showComparison: Boolean(reply.showComparison),
+          actions: reply.actions || [],
+          source: 'mock',
+          time: getCurrentTime(),
+        });
+      }, 550 + Math.floor(Math.random() * 280));
+    }
+
+    function handleChatSubmit(e) { e.preventDefault(); sendUserMessage(document.getElementById('messageInput').value); }
+    function sendQuickReply(t) { sendUserMessage(t); }
+
+    function createWelcomeMessage() {
+      return {
+        sender: 'bot',
+        html: `<p>Xin chào! Mình là <strong>Trợ lý AI - Apple Duo</strong>.</p><p class="mt-1">Bạn có thể xem <strong>ảnh iPhone Duo từ Apple</strong> ở cột trái, kéo để khám phá bốn góc nhìn hoặc hỏi mình về bất kỳ dòng máy nào ngay tại đây!</p>`,
+        rawText: 'Xin chào! Mình là Trợ lý AI - Apple Duo.',
+        actions: [{ label: 'iPhone Duo', payload: 'iPhone Duo' }, { label: 'So sánh Duo & 18 PRM', payload: 'So sánh ip duo và 18 prm' }, { label: 'Bảng giá & trả góp 0%', payload: 'Bảng giá & trả góp 0%' }],
+        source: 'mock',
+        time: getCurrentTime(),
+      };
+    }
+
+    function resetConversation() {
+      if (isTyping) return;
+      messages = [createWelcomeMessage()];
+      saveState();
+      renderAllMessages();
+      showToast('Đã làm mới cuộc trò chuyện');
+    }
+
+    // 9. MODAL ĐĂNG KÝ TƯ VẤN NHANH
+    function openConsultModal(defaultProduct) {
+      const modal = document.getElementById('consultModal');
+      const select = document.getElementById('consultProduct');
+      document.getElementById('consultError').classList.add('hidden');
+      renderConsultSelectOptions();
+
+      const target = String(defaultProduct || '').trim();
+      if (target) {
+        const tn = normalizeText(target);
+        let opt = Array.from(select.options).find((o) => normalizeText(o.value) === tn);
+        if (!opt) opt = Array.from(select.options).find((o) => o.value !== 'Tư vấn chung' && (normalizeText(o.value).includes(tn) || tn.includes(normalizeText(o.value))));
+        if (opt) select.value = opt.value;
+        else {
+          const draft = document.createElement('option');
+          draft.value = target;
+          draft.textContent = `${target} (Đăng ký nhận báo giá)`;
+          select.insertBefore(draft, select.firstChild);
+          select.value = target;
+        }
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('consultName').focus(), 80);
+    }
+
+    function closeConsultModal() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleConsultSubmit(e) {
+      e.preventDefault();
+      const product = document.getElementById('consultProduct').value;
+      const name = document.getElementById('consultName').value.trim();
+      const phone = document.getElementById('consultPhone').value.replace(/[\s.\-]/g, '');
+      const note = document.getElementById('consultNote').value.trim();
+      const err = document.getElementById('consultError');
+      if (!name) { err.textContent = 'Vui lòng nhập họ và tên.'; err.classList.remove('hidden'); return; }
+      if (!/^0\d{9}$/.test(phone)) { err.textContent = 'Số điện thoại cần đủ 10 số bắt đầu bằng 0.'; err.classList.remove('hidden'); return; }
+
+      orders.unshift({ product, name, phone, note, time: `Hôm nay, ${getCurrentTime()}` });
+      saveState();
+      renderOrders();
+      document.getElementById('consultForm').reset();
+      closeConsultModal();
+      showToast('Đăng ký tư vấn thành công!');
+
+      appendMessage({
+        sender: 'bot',
+        html: `<p><strong>Đăng ký tư vấn thành công!</strong></p><div class="mt-2 p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/50 text-xs space-y-1"><p><strong>Sản phẩm:</strong> ${escapeHtml(product)}</p><p><strong>Khách hàng:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})</p>${note ? `<p><strong>Ghi chú:</strong> ${escapeHtml(note)}</p>` : ''}</div><p class="mt-2">Chuyên viên <strong>Apple Duo</strong> sẽ liên hệ trong <strong>5 phút</strong> ạ.</p>`,
+        rawText: `Đã ghi nhận ${product} cho ${name} (${phone})`,
+        source: 'mock',
+        time: getCurrentTime(),
+      });
+    }
+
+    document.getElementById('consultModal').addEventListener('click', (e) => { if (e.target.id === 'consultModal') closeConsultModal(); });
+    document.getElementById('aiSettingsModal').addEventListener('click', (e) => { if (e.target.id === 'aiSettingsModal') closeAiSettingsModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeConsultModal(); closeAiSettingsModal(); } });
+
+    // 10. KHỞI TẠO
+    function initApp() {
+      initTheme();
+      loadState();
+      updateAiStatusBadge();
+      renderSecondaryProducts();
+      renderConsultSelectOptions();
+      renderOrders();
+      preloadProductPhotos();
+      init360Drag();
+      initScrollReveal();
+      if (!messages || !messages.length) {
+        messages = [createWelcomeMessage()];
+        saveState();
+      }
+      renderAllMessages();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
